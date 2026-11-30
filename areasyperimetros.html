@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula Fácil | Áreas y perímetros</title>
+  <style>
+    :root { --blue: #2879b9; --navy: #205d8b; --orange: #f0a23a; --ink: #34495e; --muted: #718096; --bg: #edf2f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.6 Arial, Helvetica, sans-serif; }
+    header { color: white; background: linear-gradient(135deg, #2879b9, #205d8b); border-bottom: 5px solid var(--orange); }
+    .wrap { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    .top { padding: 25px 0 20px; }
+    h1 { margin: 0; font-size: clamp(27px, 5vw, 36px); }
+    header p { margin: 4px 0 0; color: #e7f2fa; }
+    nav { background: #184d74; }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a { display: block; padding: 12px 15px; color: #eaf4fb; text-decoration: none; font-weight: bold; }
+    nav a:hover, nav a[aria-current="page"] { color: white; background: #2879b9; }
+    main { padding: 30px 0 50px; }
+    .intro { margin-bottom: 19px; }
+    .intro h2 { margin: 0 0 5px; color: var(--navy); }
+    .intro p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 17px; }
+    .card { padding: 18px; background: white; border: 1px solid #dce4e9; border-top: 3px solid var(--orange); box-shadow: 0 2px 5px #2030400d; }
+    .figure { display: block; width: 100%; height: 125px; margin: 0 auto 10px; object-fit: contain; }
+    .card h3 { margin: 5px 0; color: var(--navy); }
+    .formula { margin: 0 0 12px; color: var(--muted); }
+    .field { margin-bottom: 9px; }
+    label { display: block; margin-bottom: 3px; font-size: 14px; font-weight: bold; }
+    input { width: 100%; padding: 8px; border: 1px solid #bdcbd5; border-radius: 3px; font: inherit; }
+    input:focus { outline: 2px solid #9ac8e8; border-color: var(--blue); }
+    button { width: 100%; margin-top: 3px; padding: 9px; border: 0; border-radius: 3px; color: white; background: var(--blue); font: bold 14px Arial, sans-serif; cursor: pointer; }
+    button:hover { background: var(--navy); }
+    .result { min-height: 24px; margin: 9px 0 0; color: var(--navy); font-weight: bold; }
+    .result.error { color: #963832; }
+    footer { padding: 16px; color: #dceaf4; background: #184d74; text-align: center; }
+    @media (max-width: 520px) { nav a { padding: 10px 9px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top"><h1>Áreas y perímetros</h1><p>Aprende las fórmulas y calcula las medidas</p></div>
+    <nav aria-label="Navegación principal"><div class="wrap">
+      <a href="index6.html">Inicio</a>
+      <a href="soluciones.html">Ecuaciones</a>
+      <a href="areasyperimetros.html" aria-current="page">Áreas y perímetros</a>
+      <a href="registrodecalificacion.html">Alumnos</a>
+    </div></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h2>Cuatro figuras geométricas</h2>
+      <p>Introduce las dimensiones en la misma unidad para obtener el área y el perímetro.</p>
+    </section>
+    <section class="grid" aria-label="Calculadoras geométricas">
+      <article class="card">
+        <img class="figure" alt="Dibujo de un cuadrado con lados iguales" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Crect x='48' y='12' width='84' height='84' fill='%23d9edf9' stroke='%232879b9' stroke-width='4'/%3E%3Ctext x='90' y='110' text-anchor='middle' fill='%2334495e' font-size='14' font-family='Arial'%3Elado%3C/text%3E%3C/svg%3E">
+        <h3>Cuadrado</h3><p class="formula">Área = lado² · Perímetro = 4 × lado</p>
+        <form data-shape="square">
+          <div class="field"><label for="square-side">Lado</label><input id="square-side" name="side" type="number" min="0" step="any" required></div>
+          <button type="submit">Calcular</button><p class="result" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+      <article class="card">
+        <img class="figure" alt="Dibujo de un rectángulo con base y altura" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Crect x='30' y='24' width='120' height='68' fill='%23d9edf9' stroke='%232879b9' stroke-width='4'/%3E%3Ctext x='90' y='112' text-anchor='middle' fill='%2334495e' font-size='14' font-family='Arial'%3Ebase%3C/text%3E%3Ctext x='18' y='62' text-anchor='middle' fill='%2334495e' font-size='13' font-family='Arial' transform='rotate(-90 18 62)'%3Ealtura%3C/text%3E%3C/svg%3E">
+        <h3>Rectángulo</h3><p class="formula">Área = base × altura · Perímetro = 2 × (base + altura)</p>
+        <form data-shape="rectangle">
+          <div class="field"><label for="rectangle-base">Base</label><input id="rectangle-base" name="base" type="number" min="0" step="any" required></div>
+          <div class="field"><label for="rectangle-height">Altura</label><input id="rectangle-height" name="height" type="number" min="0" step="any" required></div>
+          <button type="submit">Calcular</button><p class="result" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+      <article class="card">
+        <img class="figure" alt="Dibujo de un triángulo con base y altura" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Cpath d='M90 13 L25 100 L155 100 Z' fill='%23d9edf9' stroke='%232879b9' stroke-width='4'/%3E%3Cpath d='M90 13 V100' stroke='%23f0a23a' stroke-width='2' stroke-dasharray='4 4'/%3E%3Ctext x='90' y='117' text-anchor='middle' fill='%2334495e' font-size='13' font-family='Arial'%3Ebase%3C/text%3E%3C/svg%3E">
+        <h3>Triángulo</h3><p class="formula">Área = (base × altura) ÷ 2 · Perímetro = suma de lados</p>
+        <form data-shape="triangle">
+          <div class="field"><label for="triangle-base">Base</label><input id="triangle-base" name="base" type="number" min="0" step="any" required></div>
+          <div class="field"><label for="triangle-height">Altura</label><input id="triangle-height" name="height" type="number" min="0" step="any" required></div>
+          <div class="field"><label for="triangle-side1">Primer lado</label><input id="triangle-side1" name="side1" type="number" min="0" step="any" required></div>
+          <div class="field"><label for="triangle-side2">Segundo lado</label><input id="triangle-side2" name="side2" type="number" min="0" step="any" required></div>
+          <button type="submit">Calcular</button><p class="result" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+      <article class="card">
+        <img class="figure" alt="Dibujo de un círculo con su radio marcado" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Ccircle cx='90' cy='58' r='43' fill='%23d9edf9' stroke='%232879b9' stroke-width='4'/%3E%3Cpath d='M90 58 H133' stroke='%23f0a23a' stroke-width='3'/%3E%3Ctext x='111' y='52' fill='%2334495e' font-size='14' font-family='Arial'%3Er%3C/text%3E%3C/svg%3E">
+        <h3>Círculo</h3><p class="formula">Área = π × radio² · Perímetro = 2 × π × radio</p>
+        <form data-shape="circle">
+          <div class="field"><label for="circle-radius">Radio</label><input id="circle-radius" name="radius" type="number" min="0" step="any" required></div>
+          <button type="submit">Calcular</button><p class="result" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+  <footer>Aula Fácil · Matemáticas para todos</footer>
+  <script>
+    const format = function (number) {
+      return Number(number.toFixed(4)).toString();
+    };
+
+    document.querySelectorAll("form[data-shape]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const values = {};
+        Array.from(form.elements).forEach(function (input) {
+          if (input.name) values[input.name] = Number(input.value);
+        });
+        const result = form.querySelector(".result");
+        let area;
+        let perimeter;
+
+        if (Object.values(values).some(function (value) { return !Number.isFinite(value) || value <= 0; })) {
+          result.textContent = "Escribe dimensiones mayores que cero.";
+          result.classList.add("error");
+          return;
+        }
+
+        if (form.dataset.shape === "square") {
+          area = values.side * values.side;
+          perimeter = 4 * values.side;
+        } else if (form.dataset.shape === "rectangle") {
+          area = values.base * values.height;
+          perimeter = 2 * (values.base + values.height);
+        } else if (form.dataset.shape === "triangle") {
+          area = values.base * values.height / 2;
+          perimeter = values.base + values.side1 + values.side2;
+          if (values.side1 + values.side2 <= values.base || values.base + values.side2 <= values.side1 || values.base + values.side1 <= values.side2) {
+            result.textContent = "Las longitudes deben formar un triángulo válido.";
+            result.classList.add("error");
+            return;
+          }
+        } else {
+          area = Math.PI * values.radius * values.radius;
+          perimeter = 2 * Math.PI * values.radius;
+        }
+
+        result.classList.remove("error");
+        result.textContent = "Área: " + format(area) + " · Perímetro: " + format(perimeter);
+      });
+    });
+  </script>
+</body>
+</html>

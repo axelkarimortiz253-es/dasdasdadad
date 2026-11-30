@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula Fácil | Registro de alumnos</title>
+  <style>
+    :root { --blue: #2879b9; --navy: #205d8b; --orange: #f0a23a; --ink: #34495e; --muted: #718096; --bg: #edf2f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.6 Arial, Helvetica, sans-serif; }
+    header { color: white; background: linear-gradient(135deg, #2879b9, #205d8b); border-bottom: 5px solid var(--orange); }
+    .wrap { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    .top { padding: 25px 0 20px; }
+    h1 { margin: 0; font-size: clamp(27px, 5vw, 36px); }
+    header p { margin: 4px 0 0; color: #e7f2fa; }
+    nav { background: #184d74; }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a { display: block; padding: 12px 15px; color: #eaf4fb; text-decoration: none; font-weight: bold; }
+    nav a:hover, nav a[aria-current="page"] { color: white; background: #2879b9; }
+    main { padding: 30px 0 50px; }
+    .panel { padding: 24px; background: white; border: 1px solid #dce4e9; border-top: 4px solid var(--orange); box-shadow: 0 2px 6px #20304012; }
+    .panel + .panel { margin-top: 20px; }
+    h2 { margin: 0 0 6px; color: var(--navy); }
+    .hint { margin: 0 0 17px; color: var(--muted); }
+    .fields { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 13px; }
+    .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 13px; }
+    label { display: block; margin-bottom: 4px; font-weight: bold; }
+    input { width: 100%; padding: 9px; border: 1px solid #bdcbd5; border-radius: 3px; font: inherit; }
+    input:focus { outline: 2px solid #9ac8e8; border-color: var(--blue); }
+    button { padding: 9px 14px; border: 0; border-radius: 3px; color: white; background: var(--blue); font: bold 14px Arial, sans-serif; cursor: pointer; }
+    button:hover { background: var(--navy); }
+    .submit { margin-top: 16px; }
+    .status { min-height: 24px; margin: 10px 0 0; color: var(--navy); }
+    .status.error { color: #963832; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid #e1e7eb; white-space: nowrap; }
+    th { color: var(--navy); background: #edf5fa; }
+    tbody tr:hover { background: #f8fafb; }
+    .empty { color: var(--muted); }
+    footer { padding: 16px; color: #dceaf4; background: #184d74; text-align: center; }
+    @media (max-width: 600px) { nav a { padding: 10px 9px; font-size: 13px; } .fields, .grades { grid-template-columns: 1fr; gap: 10px; } .panel { padding: 19px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top"><h1>Registro de alumnos</h1><p>Guarda alumnos y lleva el control de sus calificaciones</p></div>
+    <nav aria-label="Navegación principal"><div class="wrap">
+      <a href="index6.html">Inicio</a>
+      <a href="soluciones.html">Ecuaciones</a>
+      <a href="areasyperimetros.html">Áreas y perímetros</a>
+      <a href="registrodecalificacion.html" aria-current="page">Alumnos</a>
+    </div></nav>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <h2>Agregar alumno</h2>
+      <p class="hint">Ingresa los datos del alumno y tres calificaciones de 0 a 10. El promedio se calcula al guardar.</p>
+      <form id="student-form">
+        <div class="fields">
+          <div><label for="student-name">Nombre del alumno</label><input id="student-name" name="name" type="text" maxlength="80" required></div>
+          <div><label for="student-group">Grupo</label><input id="student-group" name="group" type="text" maxlength="30" placeholder="Ej. 2° A" required></div>
+          <div><label for="student-specialty">Especialidad</label><input id="student-specialty" name="specialty" type="text" maxlength="60" required></div>
+        </div>
+        <div class="grades">
+          <div><label for="grade-one">Calificación 1</label><input id="grade-one" name="gradeOne" type="number" min="0" max="10" step="0.1" required></div>
+          <div><label for="grade-two">Calificación 2</label><input id="grade-two" name="gradeTwo" type="number" min="0" max="10" step="0.1" required></div>
+          <div><label for="grade-three">Calificación 3</label><input id="grade-three" name="gradeThree" type="number" min="0" max="10" step="0.1" required></div>
+        </div>
+        <button class="submit" type="submit">Guardar alumno</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2>Alumnos registrados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Alumno</th><th>Grupo</th><th>Especialidad</th><th>Calificación 1</th><th>Calificación 2</th><th>Calificación 3</th><th>Promedio</th></tr></thead>
+          <tbody id="student-list"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty">Todavía no hay alumnos registrados.</p>
+    </section>
+  </main>
+  <footer>Los datos se guardan en este navegador · Aula Fácil</footer>
+  <script>
+    const storageKey = "aula-facil-alumnos";
+    const form = document.getElementById("student-form");
+    const studentList = document.getElementById("student-list");
+    const status = document.getElementById("status");
+    const emptyMessage = document.getElementById("empty-message");
+    let students = [];
+
+    try {
+      const saved = localStorage.getItem(storageKey);
+      students = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(students)) throw new Error("El formato guardado no es una lista.");
+    } catch (error) {
+      status.textContent = "No se pudieron leer los alumnos guardados: " + error.message;
+      status.classList.add("error");
+    }
+
+    function renderStudents() {
+      studentList.replaceChildren();
+      emptyMessage.hidden = students.length > 0;
+      students.forEach(function (student) {
+        const row = document.createElement("tr");
+        [student.name, student.group, student.specialty || "—", student.grades[0], student.grades[1], student.grades[2], student.average.toFixed(2)].forEach(function (value) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+        studentList.appendChild(row);
+      });
+    }
+
+    function saveStudents(message) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(students));
+      } catch (error) {
+        status.textContent = "No se pudieron guardar los cambios: " + error.message;
+        status.classList.add("error");
+        return;
+      }
+      status.textContent = message;
+      status.classList.remove("error");
+      renderStudents();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name")).trim();
+      const group = String(data.get("group")).trim();
+      const specialty = String(data.get("specialty")).trim();
+      const grades = [Number(data.get("gradeOne")), Number(data.get("gradeTwo")), Number(data.get("gradeThree"))];
+      if (!name || !group || !specialty) {
+        status.textContent = "Escribe el nombre del alumno, su grupo y su especialidad.";
+        status.classList.add("error");
+        return;
+      }
+      if (grades.some(function (grade) { return !Number.isFinite(grade) || grade < 0 || grade > 10; })) {
+        status.textContent = "Cada calificación debe estar entre 0 y 10.";
+        status.classList.add("error");
+        return;
+      }
+      const student = {
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+        name: name,
+        group: group,
+        specialty: specialty,
+        grades: grades,
+        average: grades.reduce(function (sum, grade) { return sum + grade; }, 0) / grades.length
+      };
+      students.push(student);
+      saveStudents("Alumno guardado correctamente.");
+      if (!status.classList.contains("error")) form.reset();
+    });
+
+    renderStudents();
+  </script>
+</body>
+</html>

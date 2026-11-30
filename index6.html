@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula Fácil | Inicio</title>
+  <style>
+    :root { --blue: #2879b9; --navy: #205d8b; --orange: #f0a23a; --ink: #34495e; --muted: #718096; --paper: #fff; --bg: #edf2f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.6 Arial, Helvetica, sans-serif; }
+    header { color: white; background: linear-gradient(135deg, #2879b9, #205d8b); border-bottom: 5px solid var(--orange); }
+    .wrap { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    .top { padding: 27px 0 23px; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.5px; }
+    header p { margin: 5px 0 0; color: #e7f2fa; }
+    nav { background: #184d74; }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a { display: block; padding: 12px 15px; color: #eaf4fb; text-decoration: none; font-weight: bold; }
+    nav a:hover, nav a[aria-current="page"] { color: white; background: #2879b9; }
+    main { padding: 36px 0 55px; }
+    .intro { padding: 27px 30px; border-left: 5px solid var(--orange); background: white; box-shadow: 0 2px 6px #20304012; }
+    .intro h2 { margin: 0 0 7px; color: var(--navy); font-size: 25px; }
+    .intro p { margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 18px; margin-top: 22px; }
+    .card { display: flex; flex-direction: column; min-height: 205px; padding: 22px; background: var(--paper); border: 1px solid #dce4e9; border-radius: 3px; box-shadow: 0 2px 5px #2030400d; }
+    .card .icon { color: var(--orange); font-size: 31px; font-weight: bold; }
+    .card h3 { margin: 7px 0 5px; color: var(--navy); }
+    .card p { flex: 1; margin: 0 0 16px; color: var(--muted); }
+    .button { display: inline-block; align-self: flex-start; padding: 9px 14px; color: white; background: var(--blue); border-radius: 3px; font-weight: bold; text-decoration: none; }
+    .button:hover { background: var(--navy); }
+    footer { padding: 16px; color: #dceaf4; background: #184d74; text-align: center; }
+    @media (max-width: 520px) { nav a { padding: 10px 9px; font-size: 13px; } .intro { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <h1>Aula Fácil</h1>
+      <p>Herramientas sencillas para aprender y enseñar</p>
+    </div>
+    <nav aria-label="Navegación principal">
+      <div class="wrap">
+        <a href="index6.html" aria-current="page">Inicio</a>
+        <a href="soluciones.html">Ecuaciones</a>
+        <a href="areasyperimetros.html">Áreas y perímetros</a>
+        <a href="registrodecalificacion.html">Alumnos</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h2>Bienvenido a tu espacio de estudio</h2>
+      <p>Elige una herramienta para practicar matemáticas o llevar un registro sencillo de tus alumnos. Un diseño clásico, claro y directo, inspirado en la web de 2015.</p>
+    </section>
+    <section class="grid" aria-label="Herramientas">
+      <article class="card">
+        <div class="icon" aria-hidden="true">x²</div>
+        <h3>Resuelve ecuaciones</h3>
+        <p>Introduce los coeficientes de una ecuación cuadrática y consulta sus soluciones paso a paso.</p>
+        <a class="button" href="soluciones.html">Ir a ecuaciones</a>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">△</div>
+        <h3>Áreas y perímetros</h3>
+        <p>Repasa cuatro figuras geométricas y calcula sus medidas con sus dimensiones.</p>
+        <a class="button" href="areasyperimetros.html">Ver figuras</a>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">✎</div>
+        <h3>Registro de alumnos</h3>
+        <p>Guarda alumnos, grupo y tres calificaciones. El promedio se calcula automáticamente.</p>
+        <a class="button" href="registrodecalificacion.html">Abrir registro</a>
+      </article>
+    </section>
+  </main>
+  <footer>Aula Fácil · Matemáticas para todos</footer>
+</body>
+</html>
